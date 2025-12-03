@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>IoT Soil Monitor</title></head>
+<body>
+  <h1>Soil & Temperature Dashboard</h1>
+  <button onclick="load()">Refresh</button>
+  <pre id="data"></pre>
+  <script>
+    async function load() {
+      const r = await fetch("/api/all");
+      document.getElementById("data").textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    load();
+  </script>
+</body>
+</html>
