@@ -1,15 +1,24 @@
-
 <!DOCTYPE html>
-<html>
-<head><title>IoT Soil Monitor</title></head>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IoT Soil Monitor</title></head>
 <body>
   <h1>Soil & Temperature Dashboard</h1>
   <button onclick="load()">Refresh</button>
-  <pre id="data"></pre>
+  <p>Readings are raw sensor values until the hardware is calibrated.</p>
+  <pre id="data" aria-live="polite"></pre>
   <script>
     async function load() {
-      const r = await fetch("/api/all");
-      document.getElementById("data").textContent = JSON.stringify(await r.json(), null, 2);
+      const output = document.getElementById("data");
+      try {
+        const response = await fetch("/api/all");
+        if (!response.ok) throw new Error("Readings unavailable");
+        const readings = await response.json();
+        output.textContent = readings.length
+          ? JSON.stringify(readings, null, 2)
+          : "Waiting for the first sensor reading.";
+      } catch {
+        output.textContent = "Unable to load readings. Try refreshing.";
+      }
     }
     load();
   </script>
